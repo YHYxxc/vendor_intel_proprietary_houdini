@@ -85,10 +85,7 @@ The script restores:
 - This build is the **GoogleBook** (Android on PC) Houdini, identified by the
   `.g` vendor tag in `17.0.0_z.39885.g`. It is not the Google Play Games for
   PC (GoogleGame) build used by 14.0.
-- The payload comes from the GoogleBook `system_a` image and ships
-  unmodified: `lib64/libhoudini.so` is byte-identical to the image copy
-  (sha256 `a252c506…`, recorded in `libhoudini.sha256`), and so are
-  `libtcb.so`, `houdini64`, the `binfmt_misc` entries and all 412 guest libs.
+- The payload comes from the GoogleBook `system_a` image.
 - One file is a deliberate local variant: `etc/houdini/cpuinfo.arm64.txt`
   describes a Qualcomm SM8550 guest CPU instead of the image's generic ARMv8
   placeholder (it keeps `atomics` and adds `evtstrm`). It changes what
@@ -98,8 +95,3 @@ The script restores:
 - Confirm activation: `logcat | grep -i nativebridge`.
 - Version check: `strings -a lib64/libhoudini.so | grep 'version:'`
   → `version: 17.0.0_z.39885.g`.
-
-> **Note:** the stock `libhoudini.so` needs the pool-B workspace patch applied
-> before it works — without it the image boots fine but every ARM game freezes
-> during translation. This package ships the unmodified GoogleBook blob, so
-> patch it before building the image.
