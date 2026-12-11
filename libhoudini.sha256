@@ -1,2 +1,5 @@
 # libhoudini.so digest.
+#
+# The translator this package ships: the GoogleBook Houdini 17.0
+# blob, taken from system/lib64/libhoudini.so in the GoogleBook image.
 stock 5c4f83b03b6f5b1159fe19d32a65677e6529b02e866f154d59d28df48da8ec7c

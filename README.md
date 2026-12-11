@@ -1,16 +1,15 @@
 # Intel Houdini 17.0 — ARM-on-x86_64 (arm64 only)
 
-Houdini ARM translation layer for Android **17** (arm64-v8a guests on an
+Houdini ARM translation layer for Android **16/17** (arm64-v8a guests on an
 x86_64 host). This package ships **arm64 only** — there is no 32-bit arm
 guest runtime.
 
 - **Houdini build:** <kbd>version: 17.0.0_z.39885.g</kbd> — read from
   `lib64/libhoudini.so` and `bin/houdini64`.
 - **ABI scope:** **arm64-v8a only.**
-- **Native bridge props** (from `build.prop.reference`):
+- **Native bridge props**:
   - `ro.dalvik.vm.native.bridge=libhoudini.so`
   - `ro.dalvik.vm.isa.arm64=x86_64`
-  - `ro.dalvik.vm.isa.arm=x86`
   - `ro.enable.native.bridge.exec=1`
 
 ---
@@ -18,12 +17,11 @@ guest runtime.
 ## 1. Contents
 
 ```
-17.0/
+.
 ├── README.md              this file
 ├── Android.bp             build definition
 ├── guest-libs.mk          guest library list
 ├── libhoudini.sha256      translator digest
-├── build.prop.reference   reference bridge props
 ├── fix_permissions.sh     restores owner:group:mode
 ├── bin/
 │   └── houdini64          binfmt runner for arm64 (x86-64, PIE)
@@ -95,3 +93,4 @@ The script restores:
 - Confirm activation: `logcat | grep -i nativebridge`.
 - Version check: `strings -a lib64/libhoudini.so | grep 'version:'`
   → `version: 17.0.0_z.39885.g`.
+
