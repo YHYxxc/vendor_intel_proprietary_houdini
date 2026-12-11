@@ -1,10 +1,2 @@
 # libhoudini.so digest.
-#
-# The translator this package ships: the stock GoogleBook Houdini 17.0
-# blob, taken from system/lib64/libhoudini.so in the GoogleBook image and
-# shipped unmodified. No binary patch is applied to it.
-#
-# Read by tools/check-houdini-blob.sh and by the build (build.sh calls the
-# checker before it builds the image), so the image can never ship a
-# translator other than the one recorded here.
 stock 5c4f83b03b6f5b1159fe19d32a65677e6529b02e866f154d59d28df48da8ec7c
